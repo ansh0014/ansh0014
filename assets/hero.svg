@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Anshul Jagota / Go and C++</title>
+<desc id="desc">A floating code editor over a moving perspective grid. The headline cycles through building systems, solving problems, and exploring ideas.</desc>
+<defs>
+  <radialGradient id="glow"><stop stop-color="#7451ff" stop-opacity=".32"/><stop offset="1" stop-color="#090b12" stop-opacity="0"/></radialGradient>
+  <linearGradient id="accent"><stop stop-color="#b99aff"/><stop offset="1" stop-color="#66ead0"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b99aff" stop-opacity="0"/><stop offset="1" stop-color="#b99aff" stop-opacity=".2"/></linearGradient>
+  <clipPath id="frame"><rect x="1" y="1" width="1198" height="538" rx="24"/></clipPath>
+  <clipPath id="typing"><rect class="reveal" x="0" y="0" width="270" height="30"/></clipPath>
+</defs>
+<style>
+  .float{animation:float 6s ease-in-out infinite}
+  .chip{animation:float 5s ease-in-out infinite reverse}
+  .cursor{animation:blink 1s steps(1) infinite}
+  .reveal{animation:type 6s steps(26,end) infinite}
+  .word{opacity:0;animation:words 12s infinite}
+  .two{animation-delay:4s}.three{animation-delay:8s}
+  .grid{animation:grid 4s linear infinite}
+  .star{animation:twinkle 4s ease-in-out infinite}
+  .late{animation-delay:2s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes type{0%,10%{width:0}55%,85%{width:270px}100%{width:0}}
+  @keyframes words{0%{opacity:0;transform:translateY(8px)}5%,27%{opacity:1;transform:translateY(0)}33%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes grid{to{transform:translateY(36px)}}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.float,.chip,.cursor,.reveal,.grid,.star{animation:none}.word{animation:none;opacity:0}.one{opacity:1}}
+</style>
+<g clip-path="url(#frame)">
+<rect width="1200" height="540" fill="#090b12"/>
+<ellipse cx="945" cy="255" rx="400" ry="320" fill="url(#glow)"/>
+<ellipse cx="270" cy="530" rx="450" ry="160" fill="url(#glow)" opacity=".35"/>
+<g stroke="url(#floor)" stroke-width="1">
+<path d="M600 340L-100 540M600 340L160 540M600 340L400 540M600 340L600 540M600 340L800 540M600 340L1040 540M600 340L1300 540"/>
+<g class="grid"><path d="M0 360H1200M0 396H1200M0 432H1200M0 468H1200M0 504H1200M0 540H1200"/></g>
+</g>
+<g fill="#c3b0ff"><circle class="star" cx="645" cy="85" r="2"/><circle class="star late" cx="1100" cy="96" r="3"/><circle class="star" cx="1140" cy="346" r="2"/><circle class="star late" cx="675" cy="343" r="2"/></g>
+<text x="54" y="63" font-family="Consolas,monospace" font-size="14" letter-spacing="3" fill="#a6acc2">ANSH0014 / PERSONAL SPACE</text>
+<path d="M54 89H1146" stroke="#25283b"/>
+<text x="52" y="151" font-family="Consolas,monospace" font-size="17" fill="#68e5cf">Hey, I'm</text>
+<text x="47" y="230" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="76" letter-spacing="-3" fill="#f4f1ff">Anshul Jagota<tspan fill="#b99aff">.</tspan></text>
+<text x="54" y="289" font-family="Segoe UI,Arial,sans-serif" font-size="29" fill="#b5b8cb">I love</text>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="600" fill="#68e5cf">
+<text class="word one" x="134" y="289">building systems.</text>
+<text class="word two" x="134" y="289">solving problems.</text>
+<text class="word three" x="134" y="289">exploring ideas.</text>
+</g>
+<text x="54" y="343" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#9399b0">Backend development. Systems. Endless curiosity.</text>
+<rect x="54" y="380" width="65" height="31" rx="7" fill="#152627" stroke="#31504b"/>
+<text x="86" y="401" text-anchor="middle" font-family="Consolas,monospace" font-size="14" fill="#68e5cf">GO</text>
+<rect x="131" y="380" width="65" height="31" rx="7" fill="#231b35" stroke="#473660"/>
+<text x="163" y="401" text-anchor="middle" font-family="Consolas,monospace" font-size="14" fill="#c5abff">C++</text>
+<g class="float">
+<rect x="726" y="142" width="414" height="258" rx="16" fill="#000" opacity=".3"/>
+<rect x="712" y="127" width="414" height="258" rx="16" fill="#111522" stroke="#514269"/>
+<path d="M712 170H1126" stroke="#2d3046"/>
+<circle cx="735" cy="149" r="4" fill="#c5abff"/><circle cx="751" cy="149" r="4" fill="#68e5cf"/><circle cx="767" cy="149" r="4" fill="#565d77"/>
+<text x="1099" y="154" text-anchor="end" font-family="Consolas,monospace" font-size="12" fill="#8b92ad">main.go</text>
+<g font-family="Consolas,monospace" font-size="16">
+<g fill="#484f69"><text x="731" y="207">01</text><text x="731" y="237">02</text><text x="731" y="267">03</text><text x="731" y="297">04</text><text x="731" y="327">05</text></g>
+<text x="769" y="207" fill="#c5abff">func <tspan fill="#68e5cf">main</tspan><tspan fill="#d9dcec">() {</tspan></text>
+<text x="789" y="237" fill="#d9dcec">curiosity := <tspan fill="#efc48f">true</tspan></text>
+<text x="789" y="267" fill="#c5abff">for <tspan fill="#d9dcec">curiosity {</tspan></text>
+<g transform="translate(807 276)" clip-path="url(#typing)"><text x="0" y="21" fill="#68e5cf">build(); learn(); repeat()</text></g>
+<text x="789" y="327" fill="#d9dcec">}</text><text x="769" y="357" fill="#d9dcec">}</text>
+</g>
+<rect class="cursor" x="790" y="343" width="8" height="17" fill="#68e5cf"/>
+</g>
+<g class="chip"><rect x="1010" y="104" width="116" height="36" rx="10" fill="#20243b" stroke="#6b598d"/><text x="1068" y="128" text-anchor="middle" fill="#ceb7ff" font-family="Consolas,monospace" font-size="17">&lt; / &gt;</text></g>
+<g class="chip"><rect x="678" y="361" width="158" height="40" rx="10" fill="#132528" stroke="#365d58"/><circle class="star" cx="696" cy="381" r="4" fill="#68e5cf"/><text x="710" y="386" fill="#80dfd0" font-family="Consolas,monospace" font-size="12">keep exploring</text></g>
+<path d="M54 463H1146" stroke="#2b2a40"/>
+<text x="54" y="502" fill="#868ca4" font-family="Consolas,monospace" font-size="13" letter-spacing="2">BUILD THINGS. UNDERSTAND THEM.</text>
+<text x="1146" y="502" text-anchor="end" fill="#b99aff" font-family="Consolas,monospace" font-size="13">always a work in progress_</text>
+</g>
+<rect x="1" y="1" width="1198" height="538" rx="24" stroke="#343049"/>
+</svg>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Anshul Jagota — Building beneath the surface. Animated orbital systems banner." />
+  <img src="./assets/hero.svg" width="100%" alt="Anshul Jagota — Go and C++ developer. Animated coding scene with floating editor and changing interests." />
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ Most of those questions lead me to **backends, distributed systems, and infrastr
 <td width="33%" valign="top">
 <h3>01 / Build</h3>
 <p>Backends, services, and the systems connecting them.</p>
-<code>Go</code> <code>C++</code> <code>Spring Boot</code>
+<code>Go</code> <code>C++</code>
 </td>
 <td width="33%" valign="top">
 <h3>02 / Understand</h3>
@@ -44,9 +44,7 @@ Most of those questions lead me to **backends, distributed systems, and infrastr
 
 ## `03` &nbsp; Tools of the trade
 
-**Languages** &nbsp; / &nbsp; `Go` &nbsp; `C++` &nbsp; `Java`
-
-**Backend** &nbsp; / &nbsp; `Spring Boot`
+**Languages** &nbsp; / &nbsp; `Go` &nbsp; `C++`
 
 **Databases & caching** &nbsp; / &nbsp; `PostgreSQL` &nbsp; `MySQL` &nbsp; `MongoDB` &nbsp; `Redis` &nbsp; `SQLite`
 
