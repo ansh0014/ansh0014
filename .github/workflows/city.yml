@@ -72,8 +72,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            github-snake.svg?color_snake=#2563EB&color_dots=#EBEDF0,#99F6E4,#2DD4BF,#0D9488,#115E59
-            github-snake-dark.svg?color_snake=#22D3EE&color_dots=#14263D,#134E4A,#0D9488,#2DD4BF,#5EEAD4
+            github-snake.svg?color_snake=#B45309&color_dots=#EBEDF0,#C6E8D5,#7BC9A4,#358F68,#1F5C43
+            github-snake-dark.svg?color_snake=#D9A05B&color_dots=#161B22,#1A4731,#266B4C,#3B966B,#62BD8F
       - name: Save updated visuals
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}

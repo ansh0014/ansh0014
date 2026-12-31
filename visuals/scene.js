@@ -3,7 +3,18 @@ import * as THREE from 'three';
 const mode = new URLSearchParams(location.search).get('mode') || 'banner';
 const cityMode = mode === 'city';
 document.body.classList.toggle('city', cityMode);
-const palette = { black: 0x0b1220, coal: 0x14263d, slate: 0x2563eb, stone: 0x22d3ee, ivory: 0x5eead4 };
+const palette = {
+  black: 0x0e1116,
+  coal: 0x171c23,
+  pine: 0x1f5c43,
+  emerald: 0x358f68,
+  sage: 0x62bd8f,
+  amber: 0xd9a05b,
+  gold: 0xefc98f,
+  gridMajor: 0x2a333e,
+  gridMinor: 0x181e26,
+  window: 0x0f151b,
+};
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(palette.black);
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -11,28 +22,30 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
+renderer.toneMappingExposure = 1.15;
 document.body.prepend(renderer.domElement);
 const aspect = innerWidth / innerHeight;
 const view = cityMode ? 27 : 11;
 const camera = new THREE.OrthographicCamera(-view * aspect / 2, view * aspect / 2, view / 2, -view / 2, .1, 200);
-scene.add(new THREE.HemisphereLight(palette.ivory, palette.coal, 2.2));
-const key = new THREE.DirectionalLight(palette.ivory, 3.5); key.position.set(-8, 18, 12); scene.add(key);
-const rim = new THREE.DirectionalLight(palette.stone, 2); rim.position.set(12, 8, -12); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xf2efe9, palette.coal, 2.0));
+const key = new THREE.DirectionalLight(0xfff6e8, 3.0); key.position.set(-8, 18, 12); scene.add(key);
+const rim = new THREE.DirectionalLight(palette.sage, 1.5); rim.position.set(12, 8, -12); scene.add(rim);
 
-const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .45, metalness: .25, ...extra });
+const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .55, metalness: .15, ...extra });
 const dark = material(palette.coal);
-const grey = material(palette.slate);
-const stone = material(palette.stone);
-const ivory = material(palette.ivory);
-const luminous = new THREE.MeshBasicMaterial({ color: palette.ivory });
-const fineLine = new THREE.LineBasicMaterial({ color: palette.stone, transparent: true, opacity: .3 });
+const grey = material(palette.pine);
+const stone = material(palette.emerald);
+const sageMat = material(palette.sage);
+const ivory = material(palette.amber, { roughness: .42, metalness: .22 });
+const windowMat = material(palette.window, { roughness: .8, metalness: .05 });
+const luminous = new THREE.MeshBasicMaterial({ color: palette.gold });
+const fineLine = new THREE.LineBasicMaterial({ color: palette.amber, transparent: true, opacity: .35 });
 function box(w, h, d, mat, parent, x = 0, y = 0, z = 0) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
   mesh.position.set(x, y, z); parent.add(mesh); return mesh;
 }
-function outline(mesh, opacity = .22) {
-  const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: palette.ivory, transparent: true, opacity }));
+function outline(mesh, opacity = .18) {
+  const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: 0xe8e6df, transparent: true, opacity }));
   mesh.add(line); return line;
 }
 function line(points, parent = scene, mat = fineLine) {
@@ -108,13 +121,13 @@ if (!cityMode) {
     const x = (column - 13) * pitch;
     const z = (day - 3) * pitch + (district ? 3.1 : -3.1);
     const height = cell.level === 0 ? .06 : .18 + cell.height * .045;
-    const mat = [dark, grey, stone, ivory, ivory][cell.level];
+    const mat = [dark, grey, stone, sageMat, ivory][cell.level];
     const tower = box(.57, height, .57, mat, exhibit, x, height / 2, z);
-    if (cell.level > 0) outline(tower, .16);
+    if (cell.level > 0) outline(tower, .14);
     towers.push({ tower, height });
     if (cell.level >= 2) {
       for (let floor = .25; floor < height - .08; floor += .23) {
-        box(.32, .024, .012, grey, tower, 0, floor - height / 2, .292);
+        box(.32, .024, .012, windowMat, tower, 0, floor - height / 2, .292);
       }
     }
   });
@@ -122,7 +135,7 @@ if (!cityMode) {
   line([[-10.2, .02, 0], [10.2, .02, 0]], exhibit);
   for (let i = 0; i < 8; i++) packets.push(box(.16, .045, .045, luminous, exhibit));
   const sweep = box(.045, .012, 11.6, luminous, exhibit, 0, .03, 0);
-  const grid = new THREE.GridHelper(22, 27, palette.slate, palette.coal); grid.position.y = -.038; exhibit.add(grid);
+  const grid = new THREE.GridHelper(22, 27, palette.gridMajor, palette.gridMinor); grid.position.y = -.038; exhibit.add(grid);
   window.renderFrame = t => {
     const phase = t / 6 * Math.PI * 2;
     // Camera motion loops cleanly; contribution heights remain constant.

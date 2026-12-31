@@ -31,13 +31,23 @@ const executablePath = process.env.BROWSER_PATH || (process.platform === 'win32'
 let browser;
 try {
   browser = await chromium.launch({ executablePath, headless: true, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--disable-dev-shm-usage'] });
-  // An interpolated palette keeps every frame in the supplied marble family.
-  const stops = [[11,18,32], [20,38,61], [37,99,235], [34,211,238], [94,234,212], [226,232,240]];
-  const palette = [];
-  for (let i = 0; i < 128; i++) {
-    const point = i / 127 * 5, left = Math.min(4, Math.floor(point)), blend = point - left;
-    palette.push(stops[left].map((c, channel) => Math.round(c + (stops[left + 1][channel] - c) * blend)));
-  }
+  // Build a 256-color palette covering charcoal neutrals, forest/emerald greens, and warm amber-gold.
+  const ramp = (stops, count) => {
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const point = (i / (count - 1)) * (stops.length - 1);
+      const left = Math.min(stops.length - 2, Math.floor(point));
+      const blend = point - left;
+      out.push(stops[left].map((c, ch) => Math.round(c + (stops[left + 1][ch] - c) * blend)));
+    }
+    return out;
+  };
+  const palette = [
+    ...ramp([[14,17,22], [23,28,35], [42,51,62], [141,150,160], [232,230,223]], 64),
+    ...ramp([[14,17,22], [20,58,43], [31,92,67], [53,143,104], [98,189,143], [168,224,192]], 96),
+    ...ramp([[14,17,22], [92,66,36], [168,116,58], [217,160,91], [239,201,143], [250,235,205]], 64),
+    ...ramp([[31,92,67], [98,189,143], [217,160,91], [232,230,223]], 32),
+  ];
   await mkdir(assets, { recursive: true });
   await mkdir(path.join(root, '.preview'), { recursive: true });
   for (const mode of modes) {

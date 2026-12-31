@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Anshul Jagota - animated coding banner in purple and teal. Go and C++." />
+  <img src="./assets/hero.svg" width="100%" alt="Anshul Jagota - animated coding banner in charcoal, emerald, and warm amber. Go and C++." />
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ Hey, I'm **Anshul**. I like the part of software that makes everything else work
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/city-poster.png" />
-  <img src="./assets/city.gif" width="100%" alt="An animated three-dimensional blue-and-teal city made from my real GitHub contribution history, with orbiting camera and moving data signals." />
+  <img src="./assets/city.gif" width="100%" alt="An animated three-dimensional emerald-and-amber city made from my real GitHub contribution history, with orbiting camera and moving data signals." />
 </picture>
 
 <img src="./assets/signal.svg" width="100%" alt="" />

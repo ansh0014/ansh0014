@@ -2,44 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Anshul Jagota / Midnight Circuit</title>
+  <title>Anshul Jagota / Contribution District</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1220; color: #e2e8f0; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0e1116; color: #e8e6df; }
     body { font-family: Arial, Helvetica, sans-serif; }
     canvas { position: absolute; inset: 0; display: block; }
-    .frame { position: absolute; inset: 18px; border: 1px solid #274365; border-radius: 16px; pointer-events: none; }
-    .top { position: absolute; top: 42px; left: 48px; right: 48px; display: flex; justify-content: space-between; font: 11px Consolas, monospace; letter-spacing: 2.5px; color: #94a3b8; }
-    .top i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #e2e8f0; margin-right: 10px; }
+    .frame { position: absolute; inset: 18px; border: 1px solid #262e38; border-radius: 16px; pointer-events: none; }
+    .top { position: absolute; top: 42px; left: 48px; right: 48px; display: flex; justify-content: space-between; font: 11px Consolas, monospace; letter-spacing: 2.5px; color: #8d96a0; }
+    .top i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #d9a05b; margin-right: 10px; }
     .copy { position: absolute; top: 117px; left: 52px; }
-    .eyebrow { font: 12px Consolas, monospace; letter-spacing: 4px; color: #94a3b8; margin-bottom: 24px; }
+    .eyebrow { font: 12px Consolas, monospace; letter-spacing: 4px; color: #8d96a0; margin-bottom: 24px; }
     h1 { font-size: 72px; line-height: .98; letter-spacing: -4px; margin: 0 0 22px; font-weight: 700; }
-    .subtitle { font-size: 22px; color: #94a3b8; margin: 0 0 22px; }
+    .subtitle { font-size: 22px; color: #8d96a0; margin: 0 0 22px; }
     .tags { display: flex; gap: 9px; }
-    .tag { padding: 7px 12px; border: 1px solid #274365; border-radius: 5px; font: 11px Consolas, monospace; color: #e2e8f0; letter-spacing: 1px; background: #14263d; }
-    .footer { position: absolute; bottom: 39px; left: 48px; right: 48px; display: flex; justify-content: space-between; padding-top: 17px; border-top: 1px solid #274365; color: #94a3b8; font: 10px Consolas, monospace; letter-spacing: 1.5px; }
+    .tag { padding: 7px 12px; border: 1px solid #262e38; border-radius: 5px; font: 11px Consolas, monospace; color: #e8e6df; letter-spacing: 1px; background: #161b22; }
+    .footer { position: absolute; bottom: 39px; left: 48px; right: 48px; display: flex; justify-content: space-between; padding-top: 17px; border-top: 1px solid #262e38; color: #8d96a0; font: 10px Consolas, monospace; letter-spacing: 1.5px; }
     .swatches { display: flex; gap: 4px; }
-    .swatches b { width: 17px; height: 7px; background: #e2e8f0; }
-    .swatches b:nth-child(1) { background: #14263d; }
-    .swatches b:nth-child(2) { background: #274365; }
-    .swatches b:nth-child(3) { background: #94a3b8; }
+    .swatches b { width: 17px; height: 7px; background: #d9a05b; }
+    .swatches b:nth-child(1) { background: #1f4e3d; }
+    .swatches b:nth-child(2) { background: #2e7d5b; }
+    .swatches b:nth-child(3) { background: #52ad80; }
     .city-title { display: none; position: absolute; top: 80px; left: 48px; }
     .city-title h1 { font-size: 36px; letter-spacing: -1.5px; margin-bottom: 8px; }
-    .city-title p { font: 11px Consolas, monospace; color: #94a3b8; letter-spacing: .5px; margin: 0; }
+    .city-title p { font: 11px Consolas, monospace; color: #8d96a0; letter-spacing: .5px; margin: 0; }
     .city .copy { display: none; }
     .city .city-title { display: block; }
-    .legend { display: none; position: absolute; top: 96px; right: 48px; text-align: right; font: 10px Consolas, monospace; color: #94a3b8; }
+    .legend { display: none; position: absolute; top: 96px; right: 48px; text-align: right; font: 10px Consolas, monospace; color: #8d96a0; }
     .city .legend { display: block; }
-    .legend strong { display: block; color: #e2e8f0; font: 25px Arial, sans-serif; margin-bottom: 6px; }
+    .legend strong { display: block; color: #e8e6df; font: 25px Arial, sans-serif; margin-bottom: 6px; }
   </style>
   <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
   <div class="frame"></div>
-  <div class="top"><span><i></i>ANSH0014 / SYSTEMS AT WORK</span><span id="edition">MIDNIGHT CIRCUIT / 01</span></div>
+  <div class="top"><span><i></i>ANSH0014 / SYSTEMS AT WORK</span><span id="edition">PINE &amp; AMBER / 01</span></div>
   <section class="copy">
     <div class="eyebrow">CURIOUS BY DESIGN.</div>
-    <h1>Anshul<br />Jagota<span style="color:#94a3b8">.</span></h1>
+    <h1>Anshul<br />Jagota<span style="color:#d9a05b">.</span></h1>
     <p class="subtitle">I build what makes things work.</p>
     <div class="tags"><span class="tag">GO</span><span class="tag">C++</span><span class="tag">DISTRIBUTED SYSTEMS</span></div>
   </section>
