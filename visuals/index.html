@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Anshul Jagota / Museum Marble</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0c0c0f; color: #f5f4f0; }
+    body { font-family: Arial, Helvetica, sans-serif; }
+    canvas { position: absolute; inset: 0; display: block; }
+    .frame { position: absolute; inset: 18px; border: 1px solid #3f3f45; border-radius: 16px; pointer-events: none; }
+    .top { position: absolute; top: 42px; left: 48px; right: 48px; display: flex; justify-content: space-between; font: 11px Consolas, monospace; letter-spacing: 2.5px; color: #c9c7c0; }
+    .top i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #f5f4f0; margin-right: 10px; }
+    .copy { position: absolute; top: 117px; left: 52px; }
+    .eyebrow { font: 12px Consolas, monospace; letter-spacing: 4px; color: #c9c7c0; margin-bottom: 24px; }
+    h1 { font-size: 72px; line-height: .98; letter-spacing: -4px; margin: 0 0 22px; font-weight: 700; }
+    .subtitle { font-size: 22px; color: #c9c7c0; margin: 0 0 22px; }
+    .tags { display: flex; gap: 9px; }
+    .tag { padding: 7px 12px; border: 1px solid #3f3f45; border-radius: 5px; font: 11px Consolas, monospace; color: #f5f4f0; letter-spacing: 1px; background: #202023; }
+    .footer { position: absolute; bottom: 39px; left: 48px; right: 48px; display: flex; justify-content: space-between; padding-top: 17px; border-top: 1px solid #3f3f45; color: #c9c7c0; font: 10px Consolas, monospace; letter-spacing: 1.5px; }
+    .swatches { display: flex; gap: 4px; }
+    .swatches b { width: 17px; height: 7px; background: #f5f4f0; }
+    .swatches b:nth-child(1) { background: #202023; }
+    .swatches b:nth-child(2) { background: #3f3f45; }
+    .swatches b:nth-child(3) { background: #c9c7c0; }
+    .city-title { display: none; position: absolute; top: 80px; left: 48px; }
+    .city-title h1 { font-size: 36px; letter-spacing: -1.5px; margin-bottom: 8px; }
+    .city-title p { font: 11px Consolas, monospace; color: #c9c7c0; letter-spacing: .5px; margin: 0; }
+    .city .copy { display: none; }
+    .city .city-title { display: block; }
+    .legend { display: none; position: absolute; top: 96px; right: 48px; text-align: right; font: 10px Consolas, monospace; color: #c9c7c0; }
+    .city .legend { display: block; }
+    .legend strong { display: block; color: #f5f4f0; font: 25px Arial, sans-serif; margin-bottom: 6px; }
+  </style>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="top"><span><i></i>ANSH0014 / SYSTEMS AT WORK</span><span id="edition">MUSEUM MARBLE / 01</span></div>
+  <section class="copy">
+    <div class="eyebrow">CURIOUS BY DESIGN.</div>
+    <h1>Anshul<br />Jagota<span style="color:#c9c7c0">.</span></h1>
+    <p class="subtitle">I build what makes things work.</p>
+    <div class="tags"><span class="tag">GO</span><span class="tag">C++</span><span class="tag">DISTRIBUTED SYSTEMS</span></div>
+  </section>
+  <section class="city-title"><h1>The contribution district.</h1><p>Real contributions. Cast in stone.</p></section>
+  <div class="legend"><strong id="total"></strong>GITHUB CONTRIBUTIONS</div>
+  <div class="footer"><span id="footnote">BUILD / BREAK / UNDERSTAND / REPEAT</span><span class="swatches"><b></b><b></b><b></b><b></b></span><span id="signature">BACKEND ENGINEER / SYSTEMS EXPLORER</span></div>
+  <script type="module" src="/scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"anshul-profile-visuals","private":true,"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"gifenc":"^1.0.3","playwright-core":"^1.57.0","pngjs":"^7.0.0","three":"^0.182.0"}}

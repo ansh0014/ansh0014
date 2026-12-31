@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="40" viewBox="0 0 1200 40" role="img" aria-label="Animated signal divider">
-<defs><linearGradient id="g"><stop stop-color="#a78bfa" stop-opacity="0"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs>
+<defs><linearGradient id="g"><stop stop-color="#C9C7C0" stop-opacity="0"/><stop offset=".5" stop-color="#C9C7C0"/><stop offset="1" stop-color="#F5F4F0" stop-opacity="0"/></linearGradient></defs>
 <style>.signal{animation:travel 7s ease-in-out infinite}@keyframes travel{0%{transform:translateX(-240px);opacity:0}15%,85%{opacity:1}100%{transform:translateX(1200px);opacity:0}}@media(prefers-reduced-motion:reduce){.signal{animation:none;transform:translateX(480px)}}</style>
-<path d="M0 20H1200" stroke="#8b83a0" stroke-opacity=".2"/>
+<path d="M0 20H1200" stroke="#3F3F45" stroke-opacity=".2"/>
 <path class="signal" d="M0 20H240" stroke="url(#g)" stroke-width="2"/>
 </svg>

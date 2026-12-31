@@ -1,30 +1,97 @@
-name: GitHub-Profile-3D-Contrib
+name: Update contribution city and snake
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [contributions-updated]
   push:
     branches:
-      - main
-      - master
+      - "**"
+    paths-ignore:
+      - "profile-3d-contrib/**"
+      - "github-snake.svg"
+      - "github-snake-dark.svg"
+      - "assets/city-data.json"
+      - "assets/city.gif"
+      - "assets/city-poster.png"
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-visuals
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: generate-github-profile-3d-contrib
+    timeout-minutes: 15
+    name: Refresh profile visuals
     steps:
-      - uses: actions/checkout@v4
-      - uses: yoshi389111/github-profile-3d-contrib@latest
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - name: Generate contribution city
+        uses: yoshi389111/github-profile-3d-contrib@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-      - name: Commit & Push changes
+      - name: Prepare contribution geometry
+        run: python3 .github/scripts/style_city.py
+      - name: Check whether the 3D city needs rendering
+        id: city
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ] || [ "$EVENT_NAME" = "workflow_dispatch" ] || [ ! -f assets/city.gif ] || ! git diff --quiet -- assets/city-data.json; then
+            echo "render=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "render=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.city.outputs.render == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: visuals/package-lock.json
+      - name: Install the Three.js renderer
+        if: steps.city.outputs.render == 'true'
+        working-directory: visuals
+        run: |
+          npm ci
+          npx playwright-core install --with-deps chromium
+      - name: Render the animated marble city
+        if: steps.city.outputs.render == 'true'
+        working-directory: visuals
+        run: node render.mjs city
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            github-snake.svg?color_snake=#202023&color_dots=#F5F4F0,#C9C7C0,#3F3F45,#202023,#0C0C0F
+            github-snake-dark.svg?color_snake=#F5F4F0&color_dots=#0C0C0F,#202023,#3F3F45,#C9C7C0,#F5F4F0
+      - name: Save updated visuals
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A .
-          if git commit -m "generated 3d contribution graph"; then git push; fi
+          git add -- profile-3d-contrib/ github-snake.svg github-snake-dark.svg assets/city-data.json assets/city.gif assets/city-poster.png
+          if git diff --cached --quiet; then
+            echo "Contribution visuals are already up to date."
+            exit 0
+          fi
+          git commit -m "chore: refresh contribution visuals"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$DEFAULT_BRANCH"
+            if git push origin "HEAD:$DEFAULT_BRANCH"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Could not push visuals after three attempts."
+          exit 1
