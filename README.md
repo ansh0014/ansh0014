@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Anshul Jagota - animated coding banner in Museum Marble. Go and C++." />
+  <img src="./assets/hero.svg" width="100%" alt="Anshul Jagota - animated coding banner in purple and teal. Go and C++." />
 </p>
 
 <p align="center">
-  <b>Backend builder &nbsp; · &nbsp; Systems thinker &nbsp; · &nbsp; Always exploring</b>
+  <b>Go &amp; C++ &nbsp; / &nbsp; Building what happens behind the screen.</b>
 </p>
 
 <p align="center">
