@@ -1,10 +1,9 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-poster.png" />
-  <img src="./assets/banner.gif" width="100%" alt="Anshul Jagota - an animated Three.js server sculpture in the Museum Marble palette. Go, C++, and distributed systems." />
-</picture>
+<p align="center">
+  <img src="./assets/hero.svg" width="100%" alt="Anshul Jagota - animated coding banner in Museum Marble. Go and C++." />
+</p>
 
 <p align="center">
-  <b>⚙️ Backend builder &nbsp; · &nbsp; 🧠 Systems thinker &nbsp; · &nbsp; 🚀 Always exploring</b>
+  <b>Backend builder &nbsp; · &nbsp; Systems thinker &nbsp; · &nbsp; Always exploring</b>
 </p>
 
 <p align="center">
@@ -18,18 +17,18 @@
 
 <img src="./assets/signal.svg" width="100%" alt="" />
 
-## 🧑‍💻 A little about me
+## A little about me
 
-Hey, I'm **Anshul** 👋 I like the part of software that makes everything else work.
+Hey, I'm **Anshul**. I like the part of software that makes everything else work.
 
-- ⚙️ Building backends with **Go & C++**.
-- 🧩 Taking systems apart to understand how they fit together.
-- ☁️ Exploring **distributed systems, Kubernetes & AI infrastructure**.
-- 🔥 Here for **open source, hackathons, and the next interesting problem**.
+- Building backends with **Go & C++**.
+- Taking systems apart to understand how they fit together.
+- Exploring **distributed systems, Kubernetes & AI infrastructure**.
+- Here for **open source, hackathons, and the next interesting problem**.
 
 <img src="./assets/signal.svg" width="100%" alt="" />
 
-## 🌆 My contribution city
+## My contribution city
 
 <p align="center">
   <b>My GitHub history, sculpted in three dimensions.</b><br />
@@ -43,9 +42,9 @@ Hey, I'm **Anshul** 👋 I like the part of software that makes everything else 
 
 <img src="./assets/signal.svg" width="100%" alt="" />
 
-## 🛠️ My toolbox
+## My toolbox
 
-### ⚡ Languages
+### Languages
 
 <p>
   <img src="./assets/icons/go.svg" width="58" height="48" alt="Go" title="Go" /> &nbsp;&nbsp;
@@ -54,7 +53,7 @@ Hey, I'm **Anshul** 👋 I like the part of software that makes everything else 
 
 `Go` · `C++`
 
-### 🗄️ Databases & caching
+### Databases & caching
 
 <p>
   <img src="./assets/icons/postgresql.svg" width="44" height="44" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;&nbsp;
@@ -66,7 +65,7 @@ Hey, I'm **Anshul** 👋 I like the part of software that makes everything else 
 
 `PostgreSQL` · `MySQL` · `MongoDB` · `Redis` · `SQLite`
 
-### ☁️ Cloud & infrastructure
+### Cloud & infrastructure
 
 <p>
   <img src="./assets/icons/docker.svg" width="50" height="44" alt="Docker" title="Docker" /> &nbsp;&nbsp;
@@ -77,7 +76,7 @@ Hey, I'm **Anshul** 👋 I like the part of software that makes everything else 
 
 `Docker` · `Kubernetes` · `Google Cloud` · `Jenkins`
 
-### 🔧 Everyday essentials
+### Everyday essentials
 
 <p>
   <img src="./assets/icons/git.svg" width="44" height="44" alt="Git" title="Git" /> &nbsp;&nbsp;
@@ -88,7 +87,7 @@ Hey, I'm **Anshul** 👋 I like the part of software that makes everything else 
 
 <img src="./assets/signal.svg" width="100%" alt="" />
 
-## 🐍 Commits in motion
+## Commits in motion
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./github-snake-dark.svg" />
@@ -97,6 +96,6 @@ Hey, I'm **Anshul** 👋 I like the part of software that makes everything else 
 </picture>
 
 <p align="center">
-  <b>✨ Stay curious. Keep building.</b><br /><br />
+  <b>Stay curious. Keep building.</b><br /><br />
   <samp>CODE &nbsp; → &nbsp; BREAK &nbsp; → &nbsp; LEARN &nbsp; → &nbsp; REPEAT</samp>
 </p>
