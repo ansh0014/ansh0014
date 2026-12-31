@@ -63,7 +63,7 @@ jobs:
         run: |
           npm ci
           npx playwright-core install --with-deps chromium
-      - name: Render the animated marble city
+      - name: Render the animated contribution city
         if: steps.city.outputs.render == 'true'
         working-directory: visuals
         run: node render.mjs city
@@ -72,8 +72,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            github-snake.svg?color_snake=#202023&color_dots=#F5F4F0,#C9C7C0,#3F3F45,#202023,#0C0C0F
-            github-snake-dark.svg?color_snake=#F5F4F0&color_dots=#0C0C0F,#202023,#3F3F45,#C9C7C0,#F5F4F0
+            github-snake.svg?color_snake=#2563EB&color_dots=#EBEDF0,#99F6E4,#2DD4BF,#0D9488,#115E59
+            github-snake-dark.svg?color_snake=#22D3EE&color_dots=#14263D,#134E4A,#0D9488,#2DD4BF,#5EEAD4
       - name: Save updated visuals
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}

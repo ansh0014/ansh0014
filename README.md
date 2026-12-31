@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Go &amp; C++ &nbsp; / &nbsp; Building what happens behind the screen.</b>
+  <b>Go, C++ &amp; Python &nbsp; / &nbsp; Building what happens behind the screen.</b>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ Hey, I'm **Anshul**. I like the part of software that makes everything else work
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/city-poster.png" />
-  <img src="./assets/city.gif" width="100%" alt="An animated three-dimensional marble city made from my real GitHub contribution history, with orbiting camera and moving data signals." />
+  <img src="./assets/city.gif" width="100%" alt="An animated three-dimensional blue-and-teal city made from my real GitHub contribution history, with orbiting camera and moving data signals." />
 </picture>
 
 <img src="./assets/signal.svg" width="100%" alt="" />
@@ -48,33 +48,32 @@ Hey, I'm **Anshul**. I like the part of software that makes everything else work
 
 <p>
   <img src="./assets/icons/go.svg" width="58" height="48" alt="Go" title="Go" /> &nbsp;&nbsp;
-  <img src="./assets/icons/cplusplus.svg" width="48" height="48" alt="C++" title="C++" />
+  <img src="./assets/icons/cplusplus.svg" width="48" height="48" alt="C++" title="C++" /> &nbsp;&nbsp;
+  <img src="./assets/icons/python.svg" width="48" height="48" alt="Python" title="Python" />
 </p>
 
-`Go` · `C++`
+`Go` · `C++` · `Python`
 
 ### Databases & caching
 
 <p>
   <img src="./assets/icons/postgresql.svg" width="44" height="44" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;&nbsp;
-  <img src="./assets/icons/mysql.svg" width="44" height="44" alt="MySQL" title="MySQL" /> &nbsp;&nbsp;
   <img src="./assets/icons/mongodb.svg" width="44" height="44" alt="MongoDB" title="MongoDB" /> &nbsp;&nbsp;
   <img src="./assets/icons/redis.svg" width="44" height="44" alt="Redis" title="Redis" /> &nbsp;&nbsp;
   <img src="./assets/icons/sqlite.svg" width="44" height="44" alt="SQLite" title="SQLite" />
 </p>
 
-`PostgreSQL` · `MySQL` · `MongoDB` · `Redis` · `SQLite`
+`PostgreSQL` · `MongoDB` · `Redis` · `SQLite`
 
 ### Cloud & infrastructure
 
 <p>
   <img src="./assets/icons/docker.svg" width="50" height="44" alt="Docker" title="Docker" /> &nbsp;&nbsp;
   <img src="./assets/icons/kubernetes.svg" width="44" height="44" alt="Kubernetes" title="Kubernetes" /> &nbsp;&nbsp;
-  <img src="./assets/icons/googlecloud.svg" width="44" height="44" alt="Google Cloud" title="Google Cloud" /> &nbsp;&nbsp;
-  <img src="./assets/icons/jenkins.svg" width="44" height="44" alt="Jenkins" title="Jenkins" />
+  <img src="./assets/icons/aws.svg" width="44" height="44" alt="AWS" title="AWS" /> &nbsp;&nbsp;
 </p>
 
-`Docker` · `Kubernetes` · `Google Cloud` · `Jenkins`
+`Docker` · `Kubernetes` · `AWS`
 
 ### Everyday essentials
 

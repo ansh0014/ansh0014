@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const mode = new URLSearchParams(location.search).get('mode') || 'banner';
 const cityMode = mode === 'city';
 document.body.classList.toggle('city', cityMode);
-const palette = { black: 0x0c0c0f, coal: 0x202023, slate: 0x3f3f45, stone: 0xc9c7c0, ivory: 0xf5f4f0 };
+const palette = { black: 0x0b1220, coal: 0x14263d, slate: 0x2563eb, stone: 0x22d3ee, ivory: 0x5eead4 };
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(palette.black);
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -95,7 +95,7 @@ if (!cityMode) {
 } else {
   calendar = await (await fetch('/city-data.json')).json();
   document.querySelector('#total').textContent = calendar.total.toLocaleString();
-  document.querySelector('#edition').textContent = 'MUSEUM MARBLE / 02';
+  document.querySelector('#edition').textContent = 'CONTRIBUTION CITY / 02';
   document.querySelector('#footnote').textContent = calendar.range;
   document.querySelector('#signature').textContent = 'TWO DISTRICTS / ONE YEAR OF BUILDING';
   // Fold the calendar into two districts. Each tower remains one contribution day.

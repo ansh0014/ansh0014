@@ -32,10 +32,10 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath, headless: true, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--disable-dev-shm-usage'] });
   // An interpolated palette keeps every frame in the supplied marble family.
-  const stops = [[12,12,15], [32,32,35], [63,63,69], [201,199,192], [245,244,240]];
+  const stops = [[11,18,32], [20,38,61], [37,99,235], [34,211,238], [94,234,212], [226,232,240]];
   const palette = [];
   for (let i = 0; i < 128; i++) {
-    const point = i / 127 * 4, left = Math.min(3, Math.floor(point)), blend = point - left;
+    const point = i / 127 * 5, left = Math.min(4, Math.floor(point)), blend = point - left;
     palette.push(stops[left].map((c, channel) => Math.round(c + (stops[left + 1][channel] - c) * blend)));
   }
   await mkdir(assets, { recursive: true });
